@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET 200</title>
+<style>
+body{margin:0;background:linear-gradient(135deg,#071b45,#114da3);font-family:Arial,sans-serif;color:#fff;text-align:center}
+.header{padding:25px}
+h1{font-size:58px;margin:10px 0}
+h2{font-size:34px;color:#ffd43b;margin:0 0 15px}
+#clock{font-size:22px;margin-bottom:25px}
+.wrap{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:10px}
+.box{background:#101828;border:3px solid #2e8cff;border-radius:18px;width:160px;padding:20px;box-shadow:0 0 18px rgba(0,140,255,.4)}
+.num{font-size:82px;font-weight:bold;color:#ff2f2f;line-height:1}
+.lab{font-size:22px;font-weight:bold;margin-top:10px}
+#musicBtn{position:fixed;top:15px;right:15px;background:#ffd43b;border:none;padding:12px 18px;border-radius:30px;font-weight:bold;cursor:pointer}
+marquee{margin:35px 0;font-size:22px;color:#ffd43b}
+.footer{font-size:30px;font-weight:bold;color:#ffd43b;margin-bottom:10px}
+.small{font-size:22px;margin-bottom:40px}
+</style>
+</head>
+<body>
+<button id="musicBtn">🔊 Putar Musik</button>
+
+<audio id="bgMusic" loop>
+<source src="ssstik.io_1783305915889.mp3" type="audio/mpeg">
+</audio>
+
+<div class="header">
+<h1>🎯 TARGET 200</h1>
+<h2>SUBMIT DITEMUKAN &amp; BARU</h2>
+<div id="clock"></div>
+<div class="wrap">
+<div class="box"><div id="d" class="num">0</div><div class="lab">HARI</div></div>
+<div class="box"><div id="h" class="num">00</div><div class="lab">JAM</div></div>
+<div class="box"><div id="i" class="num">00</div><div class="lab">MENIT</div></div>
+<div class="box"><div id="s" class="num">00</div><div class="lab">DETIK</div></div>
+</div>
+<div class="footer">💪 SEMANGAT, SETIAP SUBMIT BERARTI!</div>
+<div class="small">Satu Submit Lebih Dekat ke Target 200</div>
+<marquee>🎯 Kejar Target • Jaga Kualitas Data • Backup Data Secara Berkala • Semangat Tim!</marquee>
+</div>
+
+<script>
+const end=new Date("2026-07-15T00:00:00").getTime();
+function p(n){return String(n).padStart(2,'0')}
+function tick(){
+ const now=new Date();
+ document.getElementById("clock").innerHTML=
+ now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+
+ "<br>"+now.toLocaleTimeString("id-ID")+" WIB";
+ let x=end-now.getTime(); if(x<0)x=0;
+ document.getElementById("d").textContent=Math.floor(x/86400000);
+ document.getElementById("h").textContent=p(Math.floor(x%86400000/3600000));
+ document.getElementById("i").textContent=p(Math.floor(x%3600000/60000));
+ document.getElementById("s").textContent=p(Math.floor(x%60000/1000));
+}
+tick();setInterval(tick,1000);
+
+const audio=document.getElementById("bgMusic");
+const btn=document.getElementById("musicBtn");
+btn.onclick=()=>{
+ if(audio.paused){
+   audio.play();
+   btn.textContent="🔇 Matikan Musik";
+ }else{
+   audio.pause();
+   btn.textContent="🔊 Putar Musik";
+ }
+};
+</script>
+</body>
+</html>
