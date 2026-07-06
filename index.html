@@ -1,74 +1,255 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TARGET 200</title>
-<style>
-body{margin:0;background:linear-gradient(135deg,#071b45,#114da3);font-family:Arial,sans-serif;color:#fff;text-align:center}
-.header{padding:25px}
-h1{font-size:58px;margin:10px 0}
-h2{font-size:34px;color:#ffd43b;margin:0 0 15px}
-#clock{font-size:22px;margin-bottom:25px}
-.wrap{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:10px}
-.box{background:#101828;border:3px solid #2e8cff;border-radius:18px;width:160px;padding:20px;box-shadow:0 0 18px rgba(0,140,255,.4)}
-.num{font-size:82px;font-weight:bold;color:#ff2f2f;line-height:1}
-.lab{font-size:22px;font-weight:bold;margin-top:10px}
-#musicBtn{position:fixed;top:15px;right:15px;background:#ffd43b;border:none;padding:12px 18px;border-radius:30px;font-weight:bold;cursor:pointer}
-marquee{margin:35px 0;font-size:22px;color:#ffd43b}
-.footer{font-size:30px;font-weight:bold;color:#ffd43b;margin-bottom:10px}
-.small{font-size:22px;margin-bottom:40px}
-</style>
-</head>
-<body>
-<button id="musicBtn">🔊 Putar Musik</button>
-
-<audio id="bgMusic" loop>
-<source src="ssstik.io_1783305915889.mp3" type="audio/mpeg">
-</audio>
-
-<div class="header">
-<h1>🎯 TARGET 200</h1>
-<h2>SUBMIT DITEMUKAN &amp; BARU</h2>
-<div id="clock"></div>
-<div class="wrap">
-<div class="box"><div id="d" class="num">0</div><div class="lab">HARI</div></div>
-<div class="box"><div id="h" class="num">00</div><div class="lab">JAM</div></div>
-<div class="box"><div id="i" class="num">00</div><div class="lab">MENIT</div></div>
-<div class="box"><div id="s" class="num">00</div><div class="lab">DETIK</div></div>
-</div>
-<div class="footer">💪 SEMANGAT, SETIAP SUBMIT BERARTI!</div>
-<div class="small">Satu Submit Lebih Dekat ke Target 200</div>
-<marquee>🎯 Kejar Target • Jaga Kualitas Data • Backup Data Secara Berkala • Semangat Tim!</marquee>
-</div>
-
-<script>
-const end=new Date("2026-07-15T00:00:00").getTime();
-function p(n){return String(n).padStart(2,'0')}
-function tick(){
- const now=new Date();
- document.getElementById("clock").innerHTML=
- now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+
- "<br>"+now.toLocaleTimeString("id-ID")+" WIB";
- let x=end-now.getTime(); if(x<0)x=0;
- document.getElementById("d").textContent=Math.floor(x/86400000);
- document.getElementById("h").textContent=p(Math.floor(x%86400000/3600000));
- document.getElementById("i").textContent=p(Math.floor(x%3600000/60000));
- document.getElementById("s").textContent=p(Math.floor(x%60000/1000));
-}
-tick();setInterval(tick,1000);
-
-const audio=document.getElementById("bgMusic");
-const btn=document.getElementById("musicBtn");
-btn.onclick=()=>{
- if(audio.paused){
-   audio.play();
-   btn.textContent="🔇 Matikan Musik";
- }else{
-   audio.pause();
-   btn.textContent="🔊 Putar Musik";
- }
-};
-</script>
-</body>
-</html>
+‎
+‎<!DOCTYPE html>
+‎<html lang="id">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<title>TARGET 200 - SUBMIT DITEMUKAN & BARU</title>
+‎
+‎<style>
+‎*{
+‎    margin:0;
+‎    padding:0;
+‎    box-sizing:border-box;
+‎    font-family:Arial,Helvetica,sans-serif;
+‎}
+‎
+‎body{
+‎    background:linear-gradient(135deg,#061b47,#0d47a1);
+‎    color:#fff;
+‎    min-height:100vh;
+‎    display:flex;
+‎    justify-content:center;
+‎    align-items:center;
+‎}
+‎
+‎.container{
+‎    width:95%;
+‎    max-width:1200px;
+‎    text-align:center;
+‎    padding:20px;
+‎}
+‎
+‎h1{
+‎    font-size:clamp(40px,6vw,70px);
+‎    font-weight:900;
+‎    color:#fff;
+‎    letter-spacing:2px;
+‎}
+‎
+‎h2{
+‎    margin-top:10px;
+‎    font-size:clamp(22px,3vw,36px);
+‎    color:#FFD54F;
+‎    margin-bottom:20px;
+‎}
+‎
+‎#clock{
+‎    font-size:clamp(18px,2vw,26px);
+‎    margin-bottom:30px;
+‎}
+‎
+‎.countdown{
+‎    display:grid;
+‎    grid-template-columns:repeat(4,1fr);
+‎    gap:18px;
+‎}
+‎
+‎.box{
+‎    background:#111827;
+‎    border-radius:18px;
+‎    padding:20px;
+‎    border:2px solid #2196F3;
+‎    box-shadow:0 0 25px rgba(0,150,255,.35);
+‎}
+‎
+‎.number{
+‎    font-size:clamp(60px,8vw,110px);
+‎    font-weight:bold;
+‎    color:#ff2b2b;
+‎    text-shadow:0 0 20px rgba(255,0,0,.6);
+‎}
+‎
+‎.label{
+‎    margin-top:10px;
+‎    font-size:22px;
+‎    font-weight:bold;
+‎    letter-spacing:2px;
+‎}
+‎
+‎.footer{
+‎    margin-top:35px;
+‎    font-size:30px;
+‎    color:#FFD54F;
+‎    font-weight:bold;
+‎}
+‎
+‎.running{
+‎    margin-top:25px;
+‎    color:#FFD54F;
+‎    white-space:nowrap;
+‎    overflow:hidden;
+‎}
+‎
+‎.running span{
+‎    display:inline-block;
+‎    padding-left:100%;
+‎    animation:jalan 18s linear infinite;
+‎}
+‎
+‎@keyframes jalan{
+‎    from{transform:translateX(0);}
+‎    to{transform:translateX(-100%);}
+‎}
+‎
+‎#musicBtn{
+‎    position:fixed;
+‎    top:15px;
+‎    right:15px;
+‎    border:none;
+‎    background:#FFD54F;
+‎    color:#000;
+‎    padding:12px 18px;
+‎    border-radius:30px;
+‎    font-weight:bold;
+‎    cursor:pointer;
+‎}
+‎
+‎@media(max-width:700px){
+‎
+‎.countdown{
+‎grid-template-columns:repeat(2,1fr);
+‎}
+‎
+‎.label{
+‎font-size:18px;
+‎}
+‎
+‎}</style>
+‎</head>
+‎
+‎<body>
+‎
+‎<button id="musicBtn">🔊 Putar Musik</button>
+‎
+‎<audio id="bgMusic" loop>
+‎    <source src="ssstik.io_1783305915889.mp3" type="audio/mpeg">
+‎</audio>
+‎
+‎<div class="container">
+‎
+‎    <h1>🎯 TARGET 200</h1>
+‎
+‎    <h2>SUBMIT DITEMUKAN &amp; BARU</h2>
+‎
+‎    <div id="clock"></div>
+‎
+‎    <div class="countdown">
+‎
+‎        <div class="box">
+‎            <div id="days" class="number">0</div>
+‎            <div class="label">HARI</div>
+‎        </div>
+‎
+‎        <div class="box">
+‎            <div id="hours" class="number">00</div>
+‎            <div class="label">JAM</div>
+‎        </div>
+‎
+‎        <div class="box">
+‎            <div id="minutes" class="number">00</div>
+‎            <div class="label">MENIT</div>
+‎        </div>
+‎
+‎        <div class="box">
+‎            <div id="seconds" class="number">00</div>
+‎            <div class="label">DETIK</div>
+‎        </div>
+‎
+‎    </div>
+‎
+‎    <div class="footer">
+‎        💪 SEMANGAT, SETIAP SUBMIT BERARTI!
+‎    </div>
+‎
+‎    <div class="running">
+‎        <span>
+‎            🎯 Kejar Target 200 • Jaga Kualitas Data • Backup Data Secara Berkala • Semangat Tim SE2026 •
+‎        </span>
+‎    </div>
+‎
+‎</div>
+‎
+‎<script>const deadline = new Date("2026-07-15T00:00:00").getTime();
+‎
+‎const music = document.getElementById("bgMusic");
+‎const musicBtn = document.getElementById("musicBtn");
+‎
+‎musicBtn.onclick = function () {
+‎    if (music.paused) {
+‎        music.play();
+‎        musicBtn.innerHTML = "🔇 Matikan Musik";
+‎    } else {
+‎        music.pause();
+‎        musicBtn.innerHTML = "🔊 Putar Musik";
+‎    }
+‎};
+‎
+‎function updateClock(){
+‎
+‎    const now = new Date();
+‎
+‎    document.getElementById("clock").innerHTML =
+‎        now.toLocaleDateString("id-ID",{
+‎            weekday:"long",
+‎            day:"numeric",
+‎            month:"long",
+‎            year:"numeric"
+‎        })
+‎        + "<br>" +
+‎        now.toLocaleTimeString("id-ID") +
+‎        " WIB";
+‎
+‎    const distance = deadline - now.getTime();
+‎
+‎    if(distance<=0){
+‎
+‎        document.getElementById("days").innerHTML="0";
+‎        document.getElementById("hours").innerHTML="00";
+‎        document.getElementById("minutes").innerHTML="00";
+‎        document.getElementById("seconds").innerHTML="00";
+‎
+‎        return;
+‎
+‎    }
+‎
+‎    const days = Math.floor(distance/(1000*60*60*24));
+‎
+‎    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+‎
+‎    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+‎
+‎    const seconds = Math.floor((distance%(1000*60))/1000);
+‎
+‎    document.getElementById("days").innerHTML = days;
+‎
+‎    document.getElementById("hours").innerHTML =
+‎        String(hours).padStart(2,"0");
+‎
+‎    document.getElementById("minutes").innerHTML =
+‎        String(minutes).padStart(2,"0");
+‎
+‎    document.getElementById("seconds").innerHTML =
+‎        String(seconds).padStart(2,"0");
+‎
+‎}
+‎
+‎updateClock();
+‎
+‎setInterval(updateClock,1000);
+‎
+‎</script>
+‎
+‎</body>
+‎</html>
+‎
